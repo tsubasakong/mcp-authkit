@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: authkit-mcp
+    runtime: docker
+    autoDeploy: true
+    plan: starter
+    envVars:
+      - key: FASTMCP_SERVER_AUTH
+        value: AUTHKIT
+      - key: FASTMCP_SERVER_AUTH_AUTHKITPROVIDER_AUTHKIT_DOMAIN
+        sync: false    # set in Render Dashboard
+      - key: FASTMCP_SERVER_AUTH_AUTHKITPROVIDER_BASE_URL
+        sync: false    # set to your service URL, e.g., https://authkit-mcp.onrender.com
+    healthCheckPath: /mcp/
+
